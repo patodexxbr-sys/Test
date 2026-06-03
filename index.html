@@ -1,0 +1,134 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Scripts Hub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121214;
+            color: #e1e1e6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #00e676;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(0, 230, 118, 0.3);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .script-card {
+            background-color: #202024;
+            border: 1px solid #29292e;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px);
+            border-color: #00e676;
+        }
+
+        .script-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .script-box {
+            background-color: #121214;
+            border: 1px solid #29292e;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            color: #a8a8b3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 15px;
+        }
+
+        .copy-btn {
+            background-color: #00e676;
+            color: #0b0b0c;
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .copy-btn:hover {
+            background-color: #00c853;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Roblox Script Hub</h1>
+
+    <div class="grid-container">
+
+        <!-- QUADRADO 1: Script de ESP -->
+        <div class="script-card">
+            <div class="script-title">Script de ESP</div>
+            <div class="script-box" id="script1">loadstring(game:HttpGet("https://pastebin.com/raw/6M2w6X4q"))()</div>
+            <button class="copy-btn" onclick="copyScript('script1', this)">Copiar Script</button>
+        </div>
+
+        <!-- QUADRADO 2: The Forgotten Caverns -->
+        <div class="script-card">
+            <div class="script-title">The Forgotten Caverns</div>
+            <div class="script-box" id="script2">loadstring(game:HttpGet("https://pastebin.com/raw/54veRxAZ"))()</div>
+            <button class="copy-btn" onclick="copyScript('script2', this)">Copiar Script</button>
+        </div>
+
+    </div>
+
+    <script>
+        function copyScript(id, button) {
+            const scriptText = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(scriptText).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "¡Copiado!";
+                button.style.backgroundColor = "#ffffff";
+                button.style.color = "#000000";
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.backgroundColor = "#00e676";
+                    button.style.color = "#0b0b0c";
+                }, 1500);
+            }).catch(err => {
+                alert("Erro ao copiar: ", err);
+            });
+        }
+    </script>
+
+</body>
+</html>
